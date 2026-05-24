@@ -1,0 +1,15 @@
+# Secretos — nunca subir a Git
+.env
+
+# Datos generados
+data/
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml

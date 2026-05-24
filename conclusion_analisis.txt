@@ -1,0 +1,180 @@
+================================================================================
+CONCLUSIÓN DEL ANÁLISIS DE DATOS — E-COMMERCE COLOMBIA (2022–2023)
+Proyecto: Visualización de Grandes Volúmenes de Datos
+================================================================================
+
+Resumen ejecutivo basado en los 5 archivos agregados (agg_*.csv), procesados
+a partir de 300.000 órdenes de compra.
+
+
+--------------------------------------------------------------------------------
+PANORAMA GENERAL
+--------------------------------------------------------------------------------
+
+El negocio analizado muestra un volumen alto y estable:
+
+  - Total de órdenes:        300.000
+  - Ingreso total:           $1.061.284.440 COP
+  - Ticket promedio:         $3.538 COP
+  - Calificación promedio:   3,62 / 5
+
+En conjunto, el dataset refleja un e-commerce maduro en volumen, con ingresos
+repartidos de forma relativamente equilibrada entre categorías y regiones,
+aunque con concentración en las grandes ciudades.
+
+
+--------------------------------------------------------------------------------
+1. CATEGORÍAS DE PRODUCTO
+--------------------------------------------------------------------------------
+
+Hallazgos principales:
+
+  - Líder en ingresos:  Electrónica (~$265,5 M, 25% de las órdenes)
+  - Segunda posición:   Ropa (~$210,7 M)
+  - Menor peso:         Juguetes (~$53,1 M, solo 5% de órdenes)
+
+Detalle por categoría:
+
+  Categoría     Órdenes    Ingreso aprox.    Ticket prom.    Calificación
+  -------------------------------------------------------------------------
+  Electrónica   74.953     $265,5 M          $3.543          3,62
+  Ropa          59.599     $210,7 M          $3.535          3,62
+  Deportes      45.322     $160,7 M          $3.547          3,63
+  Hogar         45.093     $159,1 M          $3.529          3,62
+  Belleza       30.096     $107,0 M          $3.554          3,63
+  Libros        29.909     $105,1 M          $3.512          3,61
+  Juguetes      15.028     $53,1 M           $3.536          3,61
+
+Conclusión:
+  Electrónica y Ropa concentran casi la mitad del ingreso total. Las 7
+  categorías tienen tickets muy similares (~$3.512–$3.554), así que las
+  diferencias vienen sobre todo por volumen de órdenes, no por precio
+  unitario promedio.
+
+  Cerca del 35% de las órdenes llevan descuento en todas las categorías, lo
+  que indica que las promociones son una práctica transversal del negocio.
+
+
+--------------------------------------------------------------------------------
+2. GEOGRAFÍA (CIUDADES)
+--------------------------------------------------------------------------------
+
+  Ciudad         Departamento        Órdenes    Ingreso aprox.
+  -------------------------------------------------------------------------
+  Bogotá         Cundinamarca        90.198     $318,6 M
+  Medellín       Antioquia           59.728     $211,1 M
+  Cali           Valle del Cauca     45.083     $159,8 M
+  Barranquilla   Atlántico           30.089     $106,2 M
+  Cartagena      Bolívar             23.940     $85,0 M
+
+Conclusión:
+  Las ventas siguen el patrón demográfico y económico de Colombia: fuerte
+  concentración en Bogotá (~30% de órdenes), Medellín (~20%) y Cali (~15%).
+  Barranquilla y Cartagena completan un top 5 que explica la mayor parte del
+  ingreso nacional del dataset.
+
+
+--------------------------------------------------------------------------------
+3. MÉTODOS DE PAGO
+--------------------------------------------------------------------------------
+
+  Método          Órdenes     % del total    Ingreso aprox.
+  -------------------------------------------------------------------------
+  Tarjeta         104.884     35,0%          $371,3 M
+  PSE              74.936     25,0%          $264,4 M
+  Efectivo         45.065     15,0%          $159,0 M
+  Contraentrega    44.962     15,0%          $159,4 M
+  Nequi            30.153     10,1%          $107,2 M
+
+Conclusión:
+  Predominan los pagos digitales (Tarjeta + PSE = ~60%). Efectivo y
+  contraentrega suman otro 30%, relevante en contexto colombiano. Nequi,
+  aunque minoritario, ya representa más de 30.000 transacciones.
+
+
+--------------------------------------------------------------------------------
+4. EVOLUCIÓN TEMPORAL (2022 vs 2023)
+--------------------------------------------------------------------------------
+
+  Año       Órdenes       Ingresos aprox.    Calificación
+  -------------------------------------------------------------------------
+  2022      150.297       $531,4 M           3,62
+  2023      149.703       $529,8 M           3,62
+
+Patrones estacionales detectados:
+
+  - Febrero:  mes más débil (caídas de ~9–11% vs el mes anterior)
+  - Marzo:    recuperación fuerte (+10–11%)
+  - Agosto 2023: mejor mes del periodo (12.933 órdenes, $45,7 M en ingresos)
+
+Conclusión:
+  Las ventas se mantienen muy estables entre años, sin crecimiento explosivo
+  ni caída relevante. La variación mensual promedio ronda -0,1%, es decir, el
+  negocio es predecible mes a mes.
+
+
+--------------------------------------------------------------------------------
+5. LOGÍSTICA Y SATISFACCIÓN DEL CLIENTE
+--------------------------------------------------------------------------------
+
+  Estado         Órdenes     % del total    Calificación
+  -------------------------------------------------------------------------
+  Entregado      215.906     72,0%          3,62
+  En camino       45.202     15,1%          3,62
+  Pendiente       23.792      7,9%          3,62
+  Cancelado       15.100      5,0%          3,63
+
+Conclusión:
+  La operación logística es sólida: 7 de cada 10 pedidos se entregan. La tasa
+  de cancelación (~5%) es baja. La calificación se mantiene estable (~3,62) en
+  todos los estados, lo que sugiere que ni los retrasos ni las cancelaciones
+  penalizan mucho la percepción del cliente en este dataset.
+
+
+================================================================================
+CONCLUSIÓN FINAL
+================================================================================
+
+El análisis de 300.000 órdenes de e-commerce en Colombia (2022–2023) revela
+un mercado estable, diversificado y concentrado geográficamente.
+
+  - Electrónica y Ropa lideran los ingresos.
+  - Bogotá, Medellín y Cali concentran la demanda.
+  - Tarjeta y PSE dominan el pago digital.
+
+El negocio no presenta crecimiento acelerado año contra año, pero sí
+regularidad mensual y una operación logística eficiente (72% de entregas
+exitosas).
+
+La calificación promedio de 3,62/5 indica satisfacción moderada: hay margen
+de mejora en experiencia post-venta y fidelización, especialmente
+considerando que ~35% de las órdenes usan descuentos como incentivo de compra.
+
+
+--------------------------------------------------------------------------------
+RECOMENDACIONES
+--------------------------------------------------------------------------------
+
+  1. Oportunidad:  Potenciar categorías de menor peso (Juguetes, Libros) con
+                   campañas estacionales.
+
+  2. Riesgo:       Alta dependencia de Bogotá (~30% del volumen).
+
+  3. Fortaleza:    Alta adopción de medios de pago digitales.
+
+  4. Mejora:       Subir calificación por encima de 4,0 mediante mejor
+                   seguimiento de envíos pendientes y cancelados.
+
+
+--------------------------------------------------------------------------------
+PIPELINE DE DATOS UTILIZADO
+--------------------------------------------------------------------------------
+
+  1. 01_generar_dataset.py  →  Generación de 300.000 órdenes (ecommerce.csv)
+  2. 02_limpieza.py         →  Limpieza y enriquecimiento (Parquet)
+  3. 03_agregaciones.py     →  5 tablas resumen (agg_*.csv)
+  4. streamlit_app/app.py   →  Dashboard interactivo de visualización
+
+================================================================================
+Fin del documento
+================================================================================

@@ -15,7 +15,21 @@ from openai import OpenAI
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 load_dotenv()
 
-client = OpenAI()
+
+def get_client(api_key: str | None = None) -> OpenAI:
+    """
+    Crea el cliente OpenAI bajo demanda.
+
+    No se instancia al importar el módulo para que Streamlit pueda
+    arrancar el dashboard aunque no exista OPENAI_API_KEY todavía.
+    """
+    key = api_key or os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise ValueError(
+            "Falta la API Key de OpenAI. "
+            "Define OPENAI_API_KEY en .env o ingrésala en el chat."
+        )
+    return OpenAI(api_key=key)
 
 # ============================================================
 # PROMPT DEL AGENTE
@@ -74,7 +88,7 @@ def estadisticas_categoria(categoria):
         f"  Ingreso total:      ${float(r['ingreso_total']):,.0f}\n"
         f"  Ticket promedio:    ${float(r['ticket_promedio']):,.2f}\n"
         f"  Calificacion prom:  {float(r['calificacion_promedio']):.2f}/5\n"
-        f"  Con descuento:      {float(r['pct_con_descuento']):.1f}%"
+        f"  Con descuento:      {float(r.get('pct_descuento', r.get('pct_con_descuento', 0))):.1f}%"
     )
 
 
@@ -177,50 +191,57 @@ SCHEMA_HERRAMIENTAS = [
 # LOOP DEL AGENTE
 # ============================================================
 
-print("=" * 50)
-print("  Agente de E-commerce Colombia")
-print("  Escribe 'salir' para terminar")
-print("=" * 50)
+if __name__ == "__main__":
+    print("=" * 50)
+    print("  Agente de E-commerce Colombia")
+    print("  Escribe 'salir' para terminar")
+    print("=" * 50)
 
-if not os.path.exists("data/agg_categorias.csv"):
-    print("\nERROR: Ejecuta primero:")
-    print("  python bigdata/01_generar_dataset.py")
-    print("  python bigdata/02_limpieza.py")
-    print("  python bigdata/03_agregaciones.py")
-    sys.exit(1)
+    if not os.path.exists("data/agg_categorias.csv"):
+        print("\nERROR: Ejecuta primero:")
+        print("  python bigdata/01_generar_dataset.py")
+        print("  python bigdata/02_limpieza.py")
+        print("  python bigdata/03_agregaciones.py")
+        sys.exit(1)
 
-historial = []
+    try:
+        client = get_client()
+    except ValueError as error:
+        print(f"\nERROR: {error}")
+        sys.exit(1)
 
-while True:
-    print()
-    pregunta = input("Tu: ").strip()
-    if pregunta.lower() in ["salir", "exit", "quit", ""]:
-        print("Hasta luego!")
-        break
+    historial = []
 
-    historial.append({"role": "user", "content": pregunta})
-    print("Pensando...", end=" ", flush=True)
-
-    for _ in range(10):
-        respuesta = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "system", "content": PROMPT}] + historial,
-            tools=SCHEMA_HERRAMIENTAS,
-            tool_choice="auto",
-            temperature=0,
-        )
-        msg = respuesta.choices[0].message
-        historial.append(msg)
-
-        if not msg.tool_calls:
-            print(f"\n\nAgente: {msg.content}")
+    while True:
+        print()
+        pregunta = input("Tu: ").strip()
+        if pregunta.lower() in ["salir", "exit", "quit", ""]:
+            print("Hasta luego!")
             break
 
-        for tc in msg.tool_calls:
-            nombre = tc.function.name
-            args   = json.loads(tc.function.arguments)
-            try:
-                resultado = str(HERRAMIENTAS[nombre](**args))
-            except Exception as e:
-                resultado = f"Error: {e}"
-            historial.append({"role": "tool", "tool_call_id": tc.id, "content": resultado})
+        historial.append({"role": "user", "content": pregunta})
+        print("Pensando...", end=" ", flush=True)
+
+        for _ in range(10):
+            respuesta = client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[{"role": "system", "content": PROMPT}] + historial,
+                tools=SCHEMA_HERRAMIENTAS,
+                tool_choice="auto",
+                temperature=0,
+            )
+            msg = respuesta.choices[0].message
+            historial.append(msg)
+
+            if not msg.tool_calls:
+                print(f"\n\nAgente: {msg.content}")
+                break
+
+            for tc in msg.tool_calls:
+                nombre = tc.function.name
+                args   = json.loads(tc.function.arguments)
+                try:
+                    resultado = str(HERRAMIENTAS[nombre](**args))
+                except Exception as e:
+                    resultado = f"Error: {e}"
+                historial.append({"role": "tool", "tool_call_id": tc.id, "content": resultado})
